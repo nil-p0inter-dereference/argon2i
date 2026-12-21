@@ -97,11 +97,10 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	saltRaw := hex.EncodeToString(salt)
 	fmt.Println(
 		strengthenPasswd(
 			weakPasswd,
-			[]byte(saltRaw),
+			salt,
 			uint32(*time),
 			uint32(*memory),
 			uint32(*keyLength),
